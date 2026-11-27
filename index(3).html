@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+
+<html lang="pl"><head><meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#071322" name="theme-color"/>
+<meta content="NEXURO — lokalna platforma inteligentnego zarządzania energią i automatyką budynków. Autokonsumpcja PV, BESS, HVAC, komfort i bezpieczeństwo sterowania." name="description"/>
+<meta content="NEXURO – Inteligentne zarządzanie energią budynków (EMS)" property="og:title"/>
+<meta content="Jedna platforma. Energia, komfort i automatyka budynku w jednym bilansie." property="og:description"/>
+<meta content="website" property="og:type"/>
+<link href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%227%22%20fill%3D%22%23071322%22%2F%3E%3Cpath%20d%3D%22M5%2033V7h6l18%2021V7h6v26h-6L11%2012v21H5Z%22%20fill%3D%22none%22%20stroke%3D%22%23c7f36b%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%228%22%20r%3D%223%22%20fill%3D%22%2350dcc6%22%2F%3E%3C%2Fsvg%3E" rel="icon" type="image/svg+xml"/>
+<title>NEXURO – Inteligentne zarządzanie energią budynków (EMS)</title>
+<style>
+  :root{color-scheme:dark;--navy:#071322;--deep:#081a2c;--dark:#0a2034;--line:rgba(154,200,223,.15);--text:#f4f9f8;--muted:#9eb3bd;--lime:#c7f36b;--aqua:#50dcc6;--sky:#82b4f9;--amber:#f5c77b;--sans:Inter,"Segoe UI",Arial,sans-serif;--radius:21px;--max:1260px}
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:80px}
+  body{margin:0;background:var(--navy);font-family:var(--sans);color:var(--text);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  button,input,textarea{font:inherit}
+  button{cursor:pointer}
+  button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--lime);outline-offset:4px}
+  ::selection{background:var(--lime);color:var(--navy)}
+  .container{width:min(var(--max),calc(100% - 100px));margin:auto}
+  .eyebrow{display:flex;align-items:center;gap:13px;font-size:11px;font-weight:800;letter-spacing:.21em;text-transform:uppercase;color:var(--lime)}
+  .eyebrow:before{content:"";width:23px;height:1px;background:currentColor;display:block}
+  h1,h2,h3,p{margin-top:0}
+  h1,h2{font-weight:680;letter-spacing:-.057em;line-height:1.05}
+  h1{font-size:clamp(3.55rem,6.7vw,7rem);max-width:880px;margin-bottom:28px}
+  h2{font-size:clamp(2.75rem,5vw,5.4rem);margin-bottom:25px}
+  h3{font-size:1.35rem;letter-spacing:-.035em}
+  p{line-height:1.75}
+  .lead{color:#b7cbd0;font-size:clamp(1rem,1.4vw,1.21rem);max-width:650px;line-height:1.8}
+  .accent{color:var(--lime)}
+  .micro{color:var(--muted);font-size:.76rem;line-height:1.55}
+  .num{font-variant-numeric:tabular-nums}
+  .site-header{position:fixed;z-index:100;top:0;left:0;right:0;transition:background .3s,border .3s;background:rgba(7,19,34,.82);backdrop-filter:blur(20px);border-bottom:1px solid rgba(195,244,207,.09)}
+  .header-inner{height:80px;display:flex;align-items:center;justify-content:space-between;gap:36px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.48rem;letter-spacing:.12em;white-space:nowrap}
+  .brand svg{width:36px;height:36px}
+  .brand small{display:block;font-size:8px;letter-spacing:.23em;color:var(--aqua);font-weight:700;margin-top:-4px}
+  .navlinks{display:flex;gap:34px;align-items:center}
+  .navlinks a{font-size:.79rem;font-weight:650;color:#b5cad1;white-space:nowrap;transition:color .2s}
+  .navlinks a:hover,.navlinks a.active{color:var(--lime)}
+  .header-cta{display:inline-flex;align-items:center;justify-content:center;padding:13px 18px;border:1px solid rgba(199,243,107,.55);border-radius:5px;color:var(--lime);font-weight:750;font-size:.78rem;white-space:nowrap;transition:background .2s,color .2s}
+  .header-cta:hover{background:var(--lime);color:var(--navy)}
+  .menu-toggle{display:none;width:40px;height:40px;border:1px solid var(--line);border-radius:6px;background:transparent;color:white;align-items:center;justify-content:center}
+  .menu-toggle svg{width:22px}
+  section.page{position:relative;overflow:hidden;min-height:800px;scroll-margin-top:80px}
+  .page .container{position:relative;z-index:2}
+  .hero{min-height:950px;padding:186px 0 90px;background:radial-gradient(ellipse at 72% 40%,#174056 0%,#0b2639 28%,transparent 57%),linear-gradient(125deg,#091a2c 8%,#071322 88%)}
+  .hero:before{content:"";position:absolute;inset:0;opacity:.13;background-image:linear-gradient(rgba(173,228,204,.2) 1px,transparent 1px),linear-gradient(90deg,rgba(173,228,204,.2) 1px,transparent 1px);background-size:72px 72px;mask-image:linear-gradient(90deg,transparent 5%,black 100%);pointer-events:none}
+  .hero .eyebrow{margin-bottom:30px}
+  .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:50px;align-items:center}
+  .hero-copy{position:relative;z-index:2}
+  .hero-copy h1{font-size:clamp(3.7rem,6.2vw,6.5rem);max-width:780px}
+  .hero-copy h1 span{display:block}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin:34px 0 54px}
+  .btn{border:1px solid transparent;display:inline-flex;align-items:center;justify-content:center;gap:24px;padding:17px 24px;font-weight:800;font-size:.83rem;border-radius:5px;transition:transform .2s,background .2s,color .2s;min-height:56px}
+  .btn:hover{transform:translateY(-2px)}
+  .btn.primary{color:#081622;background:var(--lime)}
+  .btn.primary:hover{background:#e2ffa7}
+  .btn.secondary{color:#e5f4f2;border-color:rgba(202,231,236,.32);background:rgba(255,255,255,.035)}
+  .btn.secondary:hover{border-color:var(--aqua)}
+  .hero-proof{display:flex;gap:22px;flex-wrap:wrap;align-items:center}
+  .proof-item{display:flex;align-items:center;gap:11px;color:#b9cfd2;font-weight:650;font-size:.78rem;max-width:170px}
+  .proof-item svg{width:21px;height:21px;flex-shrink:0;color:var(--lime)}
+  .hero-visual{position:relative;margin-right:-22px;margin-top:-14px;min-width:0}
+  .orb{position:absolute;width:460px;height:460px;border:1px solid rgba(144,242,210,.15);border-radius:50%;left:7%;top:2%;pointer-events:none;box-shadow:0 0 0 85px rgba(65,234,191,.035),0 0 0 170px rgba(65,234,191,.022)}
+  .dashboard{position:relative;border-radius:19px;background:linear-gradient(145deg,rgba(18,50,68,.96),rgba(8,25,43,.98));border:1px solid rgba(139,216,214,.27);box-shadow:0 26px 90px rgba(0,3,13,.55);padding:25px;overflow:hidden}
+  .dash-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px}
+  .dash-label{font-weight:750;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:#d8eeeb}
+  .dot-live{display:flex;align-items:center;gap:7px;color:var(--lime);font-size:.68rem;font-weight:800}
+  .dot-live:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 5px rgba(199,243,107,.09)}
+  .scenario-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:0 0 23px}
+  .scenario-tabs button{background:rgba(151,193,206,.065);border:1px solid rgba(185,231,218,.09);border-radius:7px;padding:12px 3px;color:#adc5c9;font-size:.68rem;font-weight:800}
+  .scenario-tabs button[aria-selected="true"]{background:rgba(199,243,107,.16);border-color:rgba(199,243,107,.56);color:var(--lime)}
+  .dashboard svg.flow-svg{display:block;width:100%;height:auto;overflow:visible}
+  .flow-dots{animation:travel 7s linear infinite;stroke-dasharray:3 15}
+  @keyframes travel{to{stroke-dashoffset:-144}}
+  .dash-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:22px 0 15px}
+  .dash-stat{background:rgba(185,227,230,.065);border:1px solid rgba(165,210,216,.1);border-radius:9px;padding:16px 13px}
+  .dash-stat span{display:block;color:#97b5c1;font-size:.63rem;letter-spacing:.04em;text-transform:uppercase;margin-bottom:7px}
+  .dash-stat strong{font-size:1.4rem;font-weight:750;letter-spacing:-.04em}
+  .dash-stat em{font-style:normal;color:#9ebbc3;font-size:.73rem;margin-left:3px}
+  .status-line{display:flex;align-items:flex-start;gap:9px;color:#c9e6dd;font-size:.77rem;line-height:1.55;min-height:40px}
+  .status-line svg{width:18px;flex-shrink:0;color:var(--lime)}
+  .hero-visual .float-chip{position:absolute;right:-14px;bottom:-32px;padding:16px 20px;border-radius:10px;border:1px solid rgba(112,234,194,.37);background:#0d2f3c;box-shadow:0 12px 46px rgba(0,0,0,.32);display:flex;align-items:center;gap:11px;font-size:.72rem;font-weight:800;z-index:4}
+  .float-chip .mini-icon{display:grid;place-items:center;border:1px solid rgba(199,243,107,.3);width:30px;height:30px;border-radius:50%;color:var(--lime)}
+  .hero-bottom{display:flex;align-items:center;gap:25px;margin-top:90px;font-size:.72rem;color:#89a9b2;font-weight:700;letter-spacing:.11em;text-transform:uppercase}
+  .hero-bottom:before{content:"";width:58px;height:1px;background:#7ab8ba}
+  .section-inner{padding:124px 0 130px}
+  .section-head{max-width:810px;margin-bottom:68px}
+  .section-head .eyebrow{margin-bottom:25px}
+  .section-head .lead{max-width:700px}
+  .kicker-number{position:absolute;font-size:clamp(190px,28vw,470px);font-weight:800;letter-spacing:-.11em;color:rgba(152,221,195,.035);right:4%;top:4%;line-height:1;user-select:none;pointer-events:none}
+  .solution{background:#f3f6f4;color:#092339}
+  .solution .eyebrow{color:#327961}
+  .solution .lead{color:#4a6570}
+  .solution .kicker-number{color:rgba(20,71,82,.038)}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:steps}
+  .step{position:relative;background:white;border:1px solid #dde5e6;border-radius:14px;padding:30px 26px 34px;min-height:286px;box-shadow:0 15px 35px rgba(0,35,39,.035)}
+  .step:after{position:absolute;content:"→";right:-16px;top:40px;z-index:4;color:#407a72;font-size:23px}
+  .step:last-child:after{display:none}
+  .step-no{color:#5c8d7e;font-weight:850;font-size:.74rem;letter-spacing:.14em;display:block;margin-bottom:55px}
+  .step h3{font-size:1.45rem;color:#0a2637;margin-bottom:12px}
+  .step p{color:#657985;font-size:.87rem;line-height:1.7;margin:0}
+  .solution-note{display:flex;gap:26px;align-items:center;justify-content:space-between;margin-top:37px;background:#deebe5;border-radius:13px;padding:25px 29px}
+  .solution-note p{margin:0;max-width:760px;color:#244f54;font-size:.92rem}
+  .solution-note strong{font-weight:850;color:#075444}
+  .circle-arrow{flex-shrink:0;width:42px;height:42px;border:1px solid #7ba89c;border-radius:50%;display:grid;place-items:center;color:#246755}
+  .capabilities{background:radial-gradient(ellipse at 84% 30%,#0a3540,transparent 45%),#0a1d2c}
+  .capabilities .kicker-number{color:rgba(131,222,193,.035)}
+  .features{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+  .feature{border:1px solid rgba(158,217,213,.18);background:linear-gradient(160deg,rgba(55,108,108,.13),rgba(255,255,255,.015));border-radius:15px;padding:32px 28px 28px;min-height:272px;transition:transform .23s,border-color .23s}
+  .feature:hover{transform:translateY(-4px);border-color:rgba(194,243,118,.54)}
+  .feature-icon{display:grid;place-items:center;width:50px;height:50px;border:1px solid rgba(199,243,107,.25);background:rgba(199,243,107,.06);border-radius:12px;color:var(--lime);margin-bottom:43px}
+  .feature-icon svg{width:25px;height:25px}
+  .feature h3{margin-bottom:13px}
+  .feature p{font-size:.88rem;color:#a8c2c8;margin:0;line-height:1.7}
+  .feature .tag{margin-top:20px;color:var(--aqua);font-size:.65rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+  .energy-band{display:grid;grid-template-columns:1fr auto;gap:25px;align-items:center;background:linear-gradient(90deg,rgba(197,243,110,.13),rgba(84,228,208,.07));border:1px solid rgba(196,246,147,.25);padding:28px 35px;margin-top:32px;border-radius:12px}
+  .energy-band h3{font-size:1.4rem;margin:0 0 7px}
+  .energy-band p{margin:0;font-size:.9rem;color:#b6c9c8}
+  .energy-band .simple-arrow{font-size:2.3rem;color:var(--lime)}
+  .technology{background:#ebf1ed;color:#092339}
+  .technology .eyebrow{color:#2c7c68}
+  .technology .lead{color:#55707a}
+  .technology .kicker-number{color:rgba(20,71,82,.035)}
+  .tech-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:58px;align-items:start}
+  .architecture{border:1px solid #d5e1df;border-radius:17px;padding:29px;background:#fff;box-shadow:0 18px 60px rgba(9,54,60,.06)}
+  .arch-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:27px}
+  .arch-head strong{font-size:.81rem;letter-spacing:.08em}
+  .arch-head small{color:#598378;font-size:.66rem;text-transform:uppercase;font-weight:800;letter-spacing:.07em}
+  .arch-row{display:grid;grid-template-columns:1fr auto 1fr;gap:15px;align-items:center}
+  .arch-node{padding:22px 14px;border-radius:10px;border:1px solid #d7e4e1;text-align:center;min-height:96px;background:#f7faf8}
+  .arch-node strong{display:block;font-size:.87rem;margin-bottom:8px}
+  .arch-node span{font-size:.7rem;color:#607b7d;line-height:1.5}
+  .arch-node.active{border-color:#85ba9d;background:#e7f5dc}
+  .arch-arrow{color:#388572;font-size:1.4rem}
+  .arch-wide{padding:18px;text-align:center;border:1px solid #d4e6c1;background:#e5efcf;border-radius:11px;margin:20px 0}
+  .arch-wide strong{display:block;color:#275945;font-size:1rem}
+  .arch-wide small{color:#4c776d;font-size:.72rem}
+  .arch-down{display:block;text-align:center;font-size:1.2rem;color:#4c9874;line-height:1.6}
+  .arch-foot{border:1px dashed #a5c3bb;background:#f2f9f5;padding:14px;text-align:center;border-radius:9px;color:#4a6e6a;font-size:.75rem;font-weight:700;margin-top:19px}
+  .technical-points{display:flex;flex-direction:column;gap:25px}
+  .tech-point{border-bottom:1px solid #cfddda;padding:0 0 22px}
+  .tech-point .tech-index{font-size:.68rem;font-weight:850;color:#2e947b;letter-spacing:.16em;margin-bottom:12px}
+  .tech-point h3{font-size:1.35rem;margin-bottom:10px}
+  .tech-point p{font-size:.88rem;line-height:1.68;color:#637982;margin:0}
+  .climate{display:flex;gap:15px;align-items:center;margin-top:30px;flex-wrap:wrap}
+  .climate-label{font-size:.75rem;font-weight:850;color:#607a7c;margin-right:5px;text-transform:uppercase;letter-spacing:.07em}
+  .climate-pill{border:1px solid #b1c9c6;border-radius:50px;padding:10px 13px;display:flex;gap:9px;align-items:center;font-size:.74rem;font-weight:850;color:#3b615f}
+  .climate-pill:before{content:"";width:7px;height:7px;background:#3bb989;border-radius:50%}
+  .climate-pill.pending:before{background:#d2a154}
+  .climate-pill.pending{background:#fff9ec;border-color:#ead6ab}
+  .tech-disclaimer{margin-top:27px;font-size:.78rem;color:#647c7d;line-height:1.65;border-left:3px solid #8dbeaa;padding-left:17px}
+  .contact{background:radial-gradient(ellipse at 78% 28%,#134c4e 0%,transparent 50%),#061422;min-height:860px}
+  .contact-grid{display:grid;grid-template-columns:1fr .88fr;gap:86px;align-items:start}
+  .contact h2{max-width:650px}
+  .audiences{display:flex;flex-wrap:wrap;gap:9px;margin:35px 0 45px}
+  .audiences span{color:#d6e6e1;background:rgba(145,206,197,.09);border:1px solid rgba(177,234,223,.15);border-radius:50px;padding:10px 15px;font-weight:750;font-size:.74rem}
+  .contact-notes{padding-top:8px;display:grid;gap:18px}
+  .contact-note{display:flex;gap:15px;align-items:flex-start}
+  .contact-note b{border:1px solid rgba(199,243,107,.35);width:31px;height:31px;flex-shrink:0;border-radius:50%;display:grid;place-items:center;color:var(--lime);font-size:.72rem}
+  .contact-note span{font-size:.85rem;color:#b3cad0;line-height:1.55;padding-top:3px}
+  .form-card{background:#ecf5ee;border-radius:19px;padding:35px;color:#0b2b33;border:1px solid #d4e8d8;box-shadow:0 24px 95px rgba(0,0,0,.28)}
+  .form-card .eyebrow{color:#387969;margin-bottom:15px}
+  .form-card h3{font-size:2rem;letter-spacing:-.048em;margin-bottom:24px}
+  .form-field{display:block;margin-bottom:17px}
+  .form-field span{display:block;margin-bottom:8px;font-size:.72rem;font-weight:820;letter-spacing:.06em;text-transform:uppercase;color:#536e71}
+  .form-field input,.form-field textarea{width:100%;background:#fff;border:1px solid #c7d7d4;border-radius:7px;color:#102b37;padding:14px 15px;resize:vertical;outline-offset:1px}
+  .form-field textarea{min-height:117px}
+  .form-field input:focus,.form-field textarea:focus{border-color:#328a73;outline:2px solid rgba(50,138,115,.15)}
+  .form-card .btn{width:100%;background:#113d3b;color:#f4ffee;justify-content:space-between;border:none}
+  .form-card .btn:hover{background:#1e5a4f}
+  .form-note{margin-top:15px!important;color:#6a817e;font-size:.74rem!important;line-height:1.55!important}
+  .form-message{font-size:.83rem;margin:13px 0 0;line-height:1.55;min-height:22px;color:#2f6d59}
+  .site-footer{background:#06111c;border-top:1px solid rgba(185,230,216,.14)}
+  .footer-top{padding:34px 0;display:flex;align-items:center;justify-content:space-between;gap:20px}
+  .footer-left{display:flex;align-items:center;gap:25px}
+  .footer-left .brand{font-size:1.1rem}.footer-left .brand svg{width:28px;height:28px}
+  .footer-left .micro{margin:0;max-width:400px}
+  .footer-right{color:#9bb2bb;font-size:.73rem}
+  .footer-right a{text-decoration:underline;text-underline-offset:3px}
+  .scroll-top{display:inline-grid;place-items:center;width:39px;height:39px;border-radius:50%;border:1px solid rgba(221,255,225,.27);margin-left:20px}
+  .side-rail{position:fixed;right:20px;top:50%;transform:translateY(-50%);display:flex;gap:17px;flex-direction:column;z-index:95}
+  .side-rail a{width:7px;height:7px;border-radius:50%;border:1px solid rgba(222,250,225,.68);display:block;background:transparent;transition:transform .2s,background .2s}
+  .side-rail a.current{background:var(--lime);border-color:var(--lime);transform:scale(1.5)}
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .75s ease,transform .75s ease}
+  .reveal.visible{opacity:1;transform:none}
+  @media(max-width:1200px){.container{width:min(var(--max),calc(100% - 66px))}.navlinks{gap:20px}.hero-grid{gap:26px}.hero-copy h1{font-size:clamp(3.5rem,5.7vw,5.7rem)}.side-rail{display:none}}
+  @media(max-width:950px){.navlinks{gap:17px}.navlinks a{font-size:.7rem}.header-cta{display:none}.hero{padding-top:160px}.hero-grid{grid-template-columns:1fr}.hero-copy h1{max-width:850px;font-size:clamp(3.6rem,8vw,6.3rem)}.hero-copy .lead{max-width:750px}.hero-proof{margin-bottom:10px}.hero-visual{max-width:680px;width:100%;margin:25px auto 0}.hero-bottom{margin-top:72px}.steps{grid-template-columns:repeat(2,1fr)}.step:nth-child(2):after{display:none}.features{grid-template-columns:repeat(2,1fr)}.tech-grid,.contact-grid{grid-template-columns:1fr;gap:45px}.architecture{max-width:620px}.technical-points{display:grid;grid-template-columns:1fr 1fr}.climate,.tech-disclaimer{grid-column:1/-1}.form-card{max-width:650px}}
+  @media(max-width:680px){html{scroll-padding-top:70px}.container{width:calc(100% - 38px)}.header-inner{height:70px}.brand{font-size:1.22rem}.brand svg{width:32px;height:32px}.menu-toggle{display:flex}.navlinks{position:absolute;top:70px;left:0;right:0;display:none;flex-direction:column;align-items:stretch;gap:0;background:#0a1d2c;border-bottom:1px solid rgba(185,230,216,.2);padding:11px 19px 20px}.navlinks.open{display:flex}.navlinks a{font-size:.93rem;padding:15px 7px}.hero{min-height:0;padding:138px 0 74px}.hero .eyebrow{font-size:.64rem;line-height:1.6}.hero-copy h1{font-size:clamp(3.25rem,12vw,4.7rem);letter-spacing:-.07em}.hero-actions{margin:28px 0 35px;gap:10px}.hero-actions .btn{width:100%;justify-content:space-between}.proof-item{font-size:.68rem;max-width:145px}.hero-proof{gap:17px}.hero-visual{margin-top:45px}.dashboard{padding:17px}.scenario-tabs button{font-size:.61rem;padding:10px 2px}.dash-stats{gap:6px}.dash-stat{padding:12px 8px}.dash-stat strong{font-size:1.13rem}.dash-stat span{font-size:.55rem}.hero-visual .float-chip{right:3px;bottom:-27px}.orb{width:250px;height:250px}.hero-bottom{margin-top:70px;font-size:.65rem}.section-inner{padding:92px 0}.section-head{margin-bottom:44px}.section-head .eyebrow{font-size:.67rem;line-height:1.6}.steps,.features,.technical-points{grid-template-columns:1fr}.step{min-height:210px}.step-no{margin-bottom:27px}.step:after{display:none}.feature{min-height:215px}.feature-icon{margin-bottom:24px}.solution-note{padding:24px;align-items:flex-start}.solution-note p{font-size:.84rem}.circle-arrow{display:none}.energy-band{grid-template-columns:1fr;padding:25px}.energy-band .simple-arrow{display:none}.architecture{padding:18px}.arch-row{gap:6px}.arch-node{padding:16px 5px}.arch-node strong{font-size:.77rem}.arch-node span{font-size:.61rem}.arch-arrow{font-size:1rem}.tech-point{padding-bottom:18px}.climate{grid-column:auto}.tech-disclaimer{grid-column:auto}.contact-grid{gap:35px}.contact-notes{gap:10px}.form-card{padding:25px 20px}.form-card h3{font-size:1.65rem}.footer-top{align-items:flex-start;flex-direction:column}.footer-left{align-items:flex-start;flex-direction:column;gap:13px}.footer-right{width:100%;display:flex;justify-content:space-between;align-items:center}}
+  @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+</style>
+<link href="https://nexurosymbiotic.github.io/nexuro/" hreflang="pl" rel="alternate"/><link href="https://nexurosymbiotic.github.io/nexuro/en.html" hreflang="en" rel="alternate"/><link href="https://nexurosymbiotic.github.io/nexuro/" hreflang="x-default" rel="alternate"/><link href="https://nexurosymbiotic.github.io/nexuro/" rel="canonical"/><style> .lang-switch{display:flex;gap:4px;align-items:center;flex-shrink:0;font-size:.75rem;font-weight:800}.lang-switch a{padding:8px 7px;border:1px solid var(--line);border-radius:5px;color:var(--muted)}.lang-switch a[aria-current="page"]{color:var(--lime);border-color:var(--lime)}.header-inner{gap:18px}.navlinks{gap:18px}@media(max-width:1100px){.header-cta{display:none}.navlinks{gap:12px}}@media(max-width:760px){.header-inner{gap:9px}.menu-toggle{display:flex}.navlinks{position:absolute;top:70px;left:0;right:0;display:none;flex-direction:column;align-items:stretch;background:#0a1d2c;padding:12px 19px}.navlinks.open{display:flex}.header-inner{height:70px}.navlinks a{padding:12px}.brand{margin-right:auto}}</style></head>
+<body>
+<header class="site-header" id="header">
+<div class="container header-inner">
+<a aria-label="NEXURO — strona główna" class="brand" href="#start">
+<svg aria-hidden="true" fill="none" viewbox="0 0 40 40"><path d="M5 33V7h6l18 21V7h6v26h-6L11 12v21H5Z" stroke="#c7f36b" stroke-linejoin="round" stroke-width="2.5"></path><circle cx="32" cy="8" fill="#50dcc6" r="3"></circle></svg>
+<span>NEXURO<small>BUILDING ENERGY INTELLIGENCE</small></span>
+</a>
+<nav aria-label="Menu główne" class="navlinks" id="main-nav">
+<a aria-current="location" class="active current" href="#start">Start</a><a class="" href="#rozwiazanie">Jak działa</a><a class="" href="#mozliwosci">Możliwości</a><a class="" href="#technologia">Technologia</a><a class="" href="#kontakt">Współpraca</a>
+</nav>
+<a class="header-cta" href="#kontakt">Porozmawiajmy <span aria-hidden="true">↗</span></a>
+<div aria-label="Język strony" class="lang-switch" role="navigation"><a aria-current="page" href="index.html" hreflang="pl" lang="pl">PL</a><a href="en.html" hreflang="en" lang="en">EN</a></div><button aria-controls="main-nav" aria-expanded="false" aria-label="Otwórz menu" class="menu-toggle" id="menu-toggle"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewbox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+</div>
+</header>
+<nav aria-label="Przewijanie sekcji" class="side-rail"><a aria-label="Start" class="active current" href="#start"></a><a aria-label="Jak działa" class="" href="#rozwiazanie"></a><a aria-label="Możliwości" class="" href="#mozliwosci"></a><a aria-label="Technologia" class="" href="#technologia"></a><a aria-label="Współpraca" class="" href="#kontakt"></a></nav>
+<main>
+<!-- 01 / START -->
+<section aria-labelledby="hero-title" class="page hero" id="start">
+<div class="container">
+<div class="hero-grid">
+<div class="hero-copy">
+<div class="eyebrow">Nowa generacja inteligentnych budynków</div>
+<h1 id="hero-title">Budynek,<span>który myśli</span><span class="accent">energetycznie.</span></h1>
+<p class="lead">NEXURO łączy energię, automatykę i komfort w jeden system podejmowania decyzji. Pomaga wykorzystywać własną energię tam, gdzie przynosi największą wartość — w czasie rzeczywistym i lokalnie.</p>
+<div class="hero-actions"><a class="btn primary" href="#rozwiazanie">Poznaj system <span aria-hidden="true">↗</span></a><a class="btn secondary" href="#kontakt">Dla deweloperów i integratorów <span aria-hidden="true">→</span></a></div>
+<div class="hero-proof">
+<div class="proof-item"><svg fill="none" stroke="currentColor" stroke-width="1.7" viewbox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3 8 8 11 5-3 8-6 8-11V5l-8-3Z"></path><path d="m9 12 2 2 4-4"></path></svg> Priorytet bezpieczeństwa sterowania</div>
+<div class="proof-item"><svg fill="none" stroke="currentColor" stroke-width="1.7" viewbox="0 0 24 24"><rect height="16" rx="2" width="18" x="3" y="4"></rect><path d="M7 9h10M7 13h6M7 17h4"></path></svg> Praca lokalna bez zależności od chmury</div>
+<div class="proof-item"><svg fill="none" stroke="currentColor" stroke-width="1.7" viewbox="0 0 24 24"><path d="M3 18 9 11l4 4 8-10"></path><path d="M16 5h5v5"></path></svg> Optymalizacja autokonsumpcji PV</div>
+</div>
+</div>
+<div aria-label="Interaktywna demonstracja przykładowych scenariuszy NEXURO" class="hero-visual">
+<div class="orb"></div>
+<div class="dashboard">
+<div class="dash-top"><span class="dash-label">NEXURO / ENERGY ENGINE</span><span class="dot-live">SYMULACJA</span></div>
+<div aria-label="Wybierz przykładowy scenariusz" class="scenario-tabs" role="tablist">
+<button aria-selected="true" data-sc="pv" role="tab" tabindex="0" type="button">Nadwyżka PV</button>
+<button aria-selected="false" data-sc="demand" role="tab" tabindex="-1" type="button">Niedobór</button>
+<button aria-selected="false" data-sc="voltage" role="tab" tabindex="-1" type="button">Wysokie U</button>
+</div>
+<svg aria-label="Uproszczony schemat bilansu i centralnego arbitra ALGO0" class="flow-svg" role="img" viewbox="0 0 480 254" xmlns="http://www.w3.org/2000/svg">
+<defs><lineargradient id="gflow" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#c7f36b"></stop><stop offset="1" stop-color="#50dcc6"></stop></lineargradient></defs>
+<path d="M113 52H179M300 52H369M240 91V161M139 198H180M301 198H341" fill="none" stroke="#3c6b70" stroke-width="2"></path>
+<path class="flow-dots" d="M113 52H179M300 52H369M240 91V161M139 198H180M301 198H341" fill="none" stroke="#c7f36b" stroke-width="3"></path>
+<rect fill="#173947" height="75" rx="11" stroke="#426b73" width="115" x="0" y="16"></rect><circle cx="22" cy="38" fill="#c7f36b" opacity=".14" r="11"></circle><path d="m17 38 5-7-1 6h6l-6 9 1-8Z" fill="#c7f36b"></path><text fill="#c8dfe1" font-size="13" font-weight="700" x="15" y="66">PV / OZE</text><text fill="#84adb4" font-size="10" x="15" y="81">Generacja</text>
+<rect fill="#c7f36b" height="83" rx="12" width="122" x="179" y="11"></rect><text fill="#12342c" font-size="13" font-weight="900" text-anchor="middle" x="240" y="38">ALGO 0</text><text fill="#2b604a" font-size="11" font-weight="750" text-anchor="middle" x="240" y="55">ARBITER</text><text fill="#2b604a" font-size="10" text-anchor="middle" x="240" y="74">jedna decyzja</text>
+<rect fill="#173947" height="75" rx="11" stroke="#426b73" width="112" x="368" y="16"></rect><text fill="#c8dfe1" font-size="13" font-weight="700" x="380" y="48">SIEĆ NN</text><text fill="#84adb4" font-size="10" x="380" y="64">U / P / 3 fazy</text>
+<rect fill="#173947" height="72" rx="11" stroke="#426b73" width="122" x="179" y="160"></rect><text fill="#c8dfe1" font-size="13" font-weight="700" text-anchor="middle" x="240" y="187">BILANS</text><text fill="#84adb4" font-size="10" text-anchor="middle" x="240" y="205">pomiary + ACK</text><text fill="#84adb4" font-size="10" text-anchor="middle" x="240" y="220">i wynik fizyczny</text>
+<rect fill="#12313f" height="71" rx="11" stroke="#426b73" width="137" x="0" y="161"></rect><text fill="#c8dfe1" font-size="13" font-weight="700" x="15" y="188">BESS / HP</text><text fill="#84adb4" font-size="10" x="15" y="205">Elastyczne zasoby</text>
+<rect fill="#12313f" height="71" rx="11" stroke="#426b73" width="137" x="343" y="161"></rect><text fill="#c8dfe1" font-size="13" font-weight="700" x="355" y="188">BUDYNEK</text><text fill="#84adb4" font-size="10" x="355" y="205">HVAC / komfort</text>
+</svg>
+<div aria-live="polite" class="dash-stats"><div class="dash-stat"><span>Moc PV</span><strong class="num" id="pv-metric">20</strong><em>kW</em></div><div class="dash-stat"><span>Odbiór</span><strong class="num" id="load-metric">8</strong><em>kW</em></div><div class="dash-stat"><span>Napięcie</span><strong class="num" id="voltage-metric">230</strong><em>V</em></div></div>
+<div class="status-line"><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 20 20"><circle cx="10" cy="10" r="8"></circle><path d="m6 10 3 3 5-6"></path></svg><span id="dash-status">Nadwyżka PV: system rozważa magazynowanie, wykorzystanie lokalne i bezpieczne ograniczenie generacji.</span></div>
+<div class="micro" style="margin-top:15px;border-top:1px solid rgba(178,229,208,.15);padding-top:11px">Dane pokazowe. Wizualizacja nie jest podłączona do instalacji.</div>
+</div>
+<div class="float-chip"><span class="mini-icon">↗</span> Jedna decyzja. Jeden bilans.</div>
+</div>
+</div>
+<div class="hero-bottom"><span>01 / 05</span><span>Przewiń, aby poznać platformę</span><span aria-hidden="true">↓</span></div>
+</div>
+</section>
+<!-- 02 / JAK DZIAŁA -->
+<section aria-labelledby="solution-title" class="page solution" id="rozwiazanie"><span aria-hidden="true" class="kicker-number">02</span><div class="container section-inner">
+<div class="section-head reveal visible"><div class="eyebrow">Jeden budynek. Jedna logika.</div><h2 id="solution-title">Od danych do<br/>inteligentnego działania.</h2><p class="lead">Tradycyjne instalacje często pracują osobno. NEXURO tworzy wspólny bilans energii, parametrów sieci i potrzeb użytkowników — tak, aby decyzje różnych urządzeń nie pozostawały ze sobą w konflikcie.</p></div>
+<div class="steps"><article class="step reveal visible"><span class="step-no">01 / ODCZYT</span><h3>Rozumie kontekst</h3><p>Analizuje PV, pobór energii, napięcia fazowe, stan magazynu, temperaturę, CO₂ i sygnały z urządzeń.</p></article><article class="step reveal visible"><span class="step-no">02 / DECYZJA</span><h3>Ustala priorytety</h3><p>ALGO0 koordynuje zasoby: komfort, autokonsumpcję, ograniczenia sieci oraz bezpieczeństwo pracy.</p></article><article class="step reveal visible"><span class="step-no">03 / STEROWANIE</span><h3>Wydaje polecenie</h3><p>Chroniona ścieżka sterowania ma egzekwować uprawnienia, limity mocy i spójność poleceń.</p></article><article class="step reveal visible"><span class="step-no">04 / WERYFIKACJA</span><h3>Sprawdza efekt</h3><p>Potwierdzenie ACK nie wystarcza: wynik należy porównać z niezależnym pomiarem i wykryć konflikt.</p></article></div>
+<div class="solution-note reveal visible"><p><strong>Najważniejsza zasada NEXURO:</strong> żaden algorytm nie powinien samodzielnie nadpisywać globalnej decyzji o mocy. Wspólny arbiter koordynuje działania i priorytety całego budynku.</p><span aria-hidden="true" class="circle-arrow">↗</span></div>
+</div></section>
+<!-- 03 / MOZLIWOSCI -->
+<section aria-labelledby="capabilities-title" class="page capabilities" id="mozliwosci"><span aria-hidden="true" class="kicker-number">03</span><div class="container section-inner">
+<div class="section-head reveal visible"><div class="eyebrow">Energia. Komfort. Odporność.</div><h2 id="capabilities-title">Więcej możliwości<br/><span class="accent">z tej samej energii.</span></h2><p class="lead">NEXURO jest projektowany jako wspólna warstwa optymalizacji dla instalacji energetycznych i automatyki budynku. Łączy odbiorców, wytwarzanie i elastyczne zasoby w jednej strategii działania.</p></div>
+<div class="features">
+<article class="feature reveal visible"><span class="feature-icon"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1m10 10 2.1 2.1M2 12h3m14 0h3M4.9 19.1 7 17m10-10 2.1-2.1"></path></svg></span><h3>Autokonsumpcja PV</h3><p>Priorytet lokalnego wykorzystania energii odnawialnej zamiast niepotrzebnego ograniczania produkcji.</p><div class="tag">OZE • bilans mocy</div></article>
+<article class="feature reveal visible"><span class="feature-icon"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="17" x="3" y="6"></rect><path d="M20 10h2v4h-2M8 9v6M12 9v6"></path></svg></span><h3>Magazyny energii BESS</h3><p>Koordynacja ładowania, rozładowania, stanu SOC i ograniczeń magazynu z potrzebami budynku.</p><div class="tag">BESS • SOC • elastyczność</div></article>
+<article class="feature reveal visible"><span class="feature-icon"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><path d="M3 8a8 8 0 0 1 15-3M21 16a8 8 0 0 1-15 3"></path><path d="M18 2v4h-4M6 22v-4h4"></path><path d="M9 12h6"></path></svg></span><h3>Pompy ciepła i odzysk</h3><p>Optymalizacja pracy źródeł ciepła i chłodu, także z odzyskiem energii z wentylacji.</p><div class="tag">HVAC • ciepło • chłód</div></article>
+<article class="feature reveal visible"><span class="feature-icon"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><path d="m2 14 5-4 5 4 5-8 5 4"></path><path d="M3 21h18M3 3v18"></path></svg></span><h3>Stabilizacja sieci 3F</h3><p>Analiza napięć i dynamiki zmian oraz uzgadnianie reakcji z możliwościami falowników i odbiorów.</p><div class="tag">U • 3 fazy • anty-trip</div></article>
+<article class="feature reveal visible"><span class="feature-icon"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9"></path><path d="m12 7 2 5-4 3M12 2v3M19 4v5h-5"></path></svg></span><h3>Komfort i wentylacja</h3><p>Regulacja strefowa i priorytety jakości powietrza według temperatury, CO₂ i obecności.</p><div class="tag">ROOM • VENT • CO₂</div></article>
+<article class="feature reveal visible"><span class="feature-icon"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3 8 8 9 5-1 8-4 8-9V6l-8-3Z"></path><path d="m9 12 2 2 4-4"></path></svg></span><h3>FailSafe i kontrola</h3><p>Wykrywanie degradacji komunikacji, anomalii sterowania i konfliktu między rozkazem a efektem.</p><div class="tag">Alarmy • watchdog • audyt</div></article>
+</div>
+<div class="energy-band reveal visible"><div><h3>Autokonsumpcja jest priorytetem, nie dodatkiem.</h3><p>Większe wykorzystanie lokalnego PV i ograniczanie zakupu energii i ciepła są celami optymalizacji. Rzeczywisty efekt oszczędności wymaga pomiarów i bilansu konkretnego obiektu.</p></div><span aria-hidden="true" class="simple-arrow">↗</span></div>
+</div></section>
+<!-- 04 / TECHNOLOGIA -->
+<section aria-labelledby="technology-title" class="page technology" id="technologia"><span aria-hidden="true" class="kicker-number">04</span><div class="container section-inner">
+<div class="section-head reveal visible"><div class="eyebrow">Architektura, która zachowuje kontrolę</div><h2 id="technology-title">Inteligencja blisko<br/>budynku.</h2><p class="lead">Docelowo decyzje mają działać lokalnie, niezależnie od dostępności zewnętrznej chmury. NEXURO rozwijany jest jako rozwiązanie do integracji z automatyką przemysłową i BMS.</p></div>
+<div class="tech-grid">
+<div class="architecture reveal visible"><div class="arch-head"><strong>ARCHITEKTURA LOGICZNA NEXURO</strong><small>Schemat koncepcyjny</small></div>
+<div class="arch-row"><div class="arch-node"><strong>Czujniki i liczniki</strong><span>PV · U · CO₂ · SOC · HVAC</span></div><span aria-hidden="true" class="arch-arrow">→</span><div class="arch-node"><strong>Wejścia PLC / BMS</strong><span>Pomiary · stany · zdarzenia</span></div></div>
+<span aria-hidden="true" class="arch-down">↓</span><div class="arch-wide"><strong>NEXURO CORE / ALGO0</strong><small>Bilans + priorytety + ograniczenia + weryfikacja</small></div><span aria-hidden="true" class="arch-down">↓</span>
+<div class="arch-row"><div class="arch-node active"><strong>Logika PLC</strong><span>Siemens / Beckhoff — etap integracji</span></div><span aria-hidden="true" class="arch-arrow">→</span><div class="arch-node"><strong>Urządzenia</strong><span>BESS · falowniki · HP · HVAC</span></div></div>
+<div class="arch-foot">↻  Pomiary zwrotne → potwierdzenie fizycznego efektu → alarm / blokada w razie konfliktu</div>
+</div>
+<div class="technical-points">
+<div class="tech-point reveal visible"><div class="tech-index">01 / PLATFORMA</div><h3>Jeden kod, dwa profile klimatyczne</h3><p>Wspólny rdzeń dla NORDIC i TROPIC. Profil wybierany parametrem konfiguracji — bez tworzenia drugiego, niezależnego systemu.</p></div>
+<div class="tech-point reveal visible"><div class="tech-index">02 / INTEGRACJA</div><h3>Python → PLC → urządzenia</h3><p>Testy Python sprawdzają m.in. kontrakty danych, uprawnienia HMAC, odpowiedzi ACK, trwałość alarmów i odporność na restart. Emulacja i walidacja na PLC pozostają osobnym etapem.</p></div>
+<div class="tech-point reveal visible"><div class="tech-index">03 / STANDARDY</div><h3>Projektowanie pod BACS klasy A</h3><p>Rozwój funkcji odnosi się do ISO 52120-1. Spełnienie wymagań w konkretnej instalacji i ewentualna klasyfikacja muszą zostać potwierdzone odrębną oceną.</p></div>
+<div class="climate"><span class="climate-label">Profile systemu</span><span class="climate-pill">NORDIC · testowany</span><span class="climate-pill pending">TROPIC · walidacja w toku</span></div>
+<div class="tech-disclaimer">Status: demonstrator NEXURO T4.9 RC3 po testach offline oraz PUM OPTIMIZER V1.2 RC2 działający na Windows. Materiały nie oznaczają zakończonej certyfikacji, dopuszczenia do sterowania rzeczywistymi urządzeniami ani potwierdzonego poziomu oszczędności.</div>
+</div>
+</div>
+</div></section>
+<!-- 05 / KONTAKT -->
+<section aria-labelledby="contact-title" class="page contact" id="kontakt"><span aria-hidden="true" class="kicker-number">05</span><div class="container section-inner">
+<div class="contact-grid"><div class="reveal visible"><div class="eyebrow" style="margin-bottom:25px">Przyszłość budynków powstaje dziś</div><h2 id="contact-title">Zbudujmy<br/><span class="accent">inteligentniejszy</span><br/>budynek.</h2><p class="lead">Szukamy partnerów do pilotaży, integracji i rozwoju NEXURO. Od rozmowy technicznej, przez ocenę instalacji, po projekt wdrożenia.</p><div class="audiences"><span>Deweloperzy</span><span>Integratorzy BMS / PLC</span><span>Właściciele budynków</span><span>Partnerzy technologiczni</span></div>
+<div class="contact-notes"><div class="contact-note"><b>01</b><span>Prześlij informacje o obiekcie i jego istniejącej infrastrukturze.</span></div><div class="contact-note"><b>02</b><span>Wspólnie określimy możliwy zakres integracji i pomiarów.</span></div><div class="contact-note"><b>03</b><span>Przygotujemy założenia pilotażu i kryteria odbioru.</span></div></div>
+</div>
+<form class="form-card reveal visible" id="contact-form"><div class="eyebrow">Kontakt projektowy</div><h3>Porozmawiajmy o Twoim obiekcie.</h3>
+<label class="form-field"><span>Imię i nazwisko / firma</span><input autocomplete="name" maxlength="120" name="who" placeholder="Jan Kowalski / ABC Development" required=""/></label>
+<label class="form-field"><span>Twój adres e-mail</span><input autocomplete="email" maxlength="160" name="email" placeholder="nazwa@firma.pl" required="" type="email"/></label>
+<label class="form-field"><span>Temat współpracy</span><input maxlength="160" name="subject" placeholder="Integracja NEXURO w budynku ..." required=""/></label>
+<label class="form-field"><span>Wiadomość</span><textarea maxlength="4000" name="message" placeholder="Typ obiektu, planowane urządzenia, etap inwestycji..." required=""></textarea></label>
+<button class="btn" type="submit">Przygotuj wiadomość e-mail <span aria-hidden="true">↗</span></button>
+<p aria-live="polite" class="form-message" id="form-message" role="status"></p>
+<p class="form-note">Formularz otwiera Twój program pocztowy. Możesz także napisać bezpośrednio na <a href="mailto:akobi2@wp.pl" style="text-decoration:underline">akobi2@wp.pl</a>.</p>
+</form></div>
+</div></section>
+</main>
+<footer class="site-footer"><div class="container footer-top"><div class="footer-left"><a class="brand" href="#start"><svg aria-hidden="true" fill="none" viewbox="0 0 40 40"><path d="M5 33V7h6l18 21V7h6v26h-6L11 12v21H5Z" stroke="#c7f36b" stroke-linejoin="round" stroke-width="2.5"></path><circle cx="32" cy="8" fill="#50dcc6" r="3"></circle></svg><span>NEXURO</span></a><p class="micro">Lokalna inteligencja energetyczna dla budynków przyszłości.<br/>Projekt technologiczny — etap rozwoju i walidacji.</p></div><div class="footer-right"><span>© <span id="year">2026</span> NEXURO</span><a aria-label="Wróć na górę" class="scroll-top" href="#start">↑</a></div></div></footer>
+<script>
+(() => {
+  "use strict";
+  // UZUPEŁNIJ PRZED PUBLIKACJĄ:
+  const CONTACT_EMAIL = "akobi2@wp.pl";
+  const scenarios = {
+    pv: {pv:20,load:8,voltage:230,status:"Nadwyżka PV: system rozważa magazynowanie, wykorzystanie lokalne i bezpieczne ograniczenie generacji."},
+    demand: {pv:2,load:15,voltage:230,status:"Niedobór energii: ALGO0 koordynuje BESS, odbiory elastyczne oraz możliwy import z sieci."},
+    voltage: {pv:20,load:8,voltage:255,status:"Wysokie napięcie: priorytet ochrony i kontroli rzeczywistego wykonania polecenia PV_LIMIT."}
+  };
+  const tabs = Array.from(document.querySelectorAll("[data-sc]"));
+  function setScenario(key) {
+    const s = scenarios[key]; if (!s) return;
+    document.getElementById("pv-metric").textContent = s.pv;
+    document.getElementById("load-metric").textContent = s.load;
+    document.getElementById("voltage-metric").textContent = s.voltage;
+    document.getElementById("dash-status").textContent = s.status;
+    tabs.forEach(tab => {let selected = tab.dataset.sc === key; tab.setAttribute("aria-selected",String(selected)); tab.tabIndex = selected ? 0 : -1;});
+  }
+  tabs.forEach((tab,index) => {
+    tab.addEventListener("click",()=>setScenario(tab.dataset.sc));
+    tab.addEventListener("keydown",event=>{if(event.key!=="ArrowRight"&&event.key!=="ArrowLeft")return;event.preventDefault();const dir=event.key==="ArrowRight"?1:-1;const next=tabs[(index+dir+tabs.length)%tabs.length];setScenario(next.dataset.sc);next.focus();});
+  });
+  const menu = document.getElementById("main-nav"),toggle=document.getElementById("menu-toggle");
+  function closeMenu(){menu.classList.remove("open");toggle.setAttribute("aria-expanded","false");toggle.setAttribute("aria-label","Otwórz menu");}
+  toggle.addEventListener("click",()=>{const open=menu.classList.toggle("open");toggle.setAttribute("aria-expanded",String(open));toggle.setAttribute("aria-label",open?"Zamknij menu":"Otwórz menu");});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu();});
+  document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener("click",()=>closeMenu()));
+  const sections=Array.from(document.querySelectorAll("main > section"));
+  const links=Array.from(document.querySelectorAll('.navlinks a, .side-rail a'));
+  const io=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting){const hash="#"+entry.target.id;links.forEach(a=>{const active=a.getAttribute("href")===hash;a.classList.toggle("active",active);a.classList.toggle("current",active);if(a.closest(".navlinks")){if(active)a.setAttribute("aria-current","location");else a.removeAttribute("aria-current");}});}}},{rootMargin:"-30% 0px -55% 0px",threshold:0});
+  sections.forEach(s=>io.observe(s));
+  const visible=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("visible");visible.unobserve(entry.target);}})},{threshold:.07});
+  document.querySelectorAll(".reveal").forEach(el=>visible.observe(el));
+  document.getElementById("year").textContent=new Date().getFullYear();
+  const form=document.getElementById("contact-form"),feedback=document.getElementById("form-message");
+  form.addEventListener("submit",e=>{
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    if (!CONTACT_EMAIL || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(CONTACT_EMAIL)) {
+      feedback.textContent="Konfiguracja strony: najpierw wpisz adres odbiorcy CONTACT_EMAIL w pliku index.html.";
+      feedback.style.color="#96501c"; return;
+    }
+    const data=new FormData(form);
+    const subject="NEXURO — "+String(data.get("subject")||"");
+    const body="Kontakt: "+String(data.get("who")||"")+"\nE-mail: "+String(data.get("email")||"")+"\n\n"+String(data.get("message")||"");
+    const mailto="mailto:"+CONTACT_EMAIL+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
+    feedback.textContent="Otwieram program pocztowy. Wyślij przygotowaną wiadomość w swojej poczcie.";
+    feedback.style.color="#2f6d59";
+    window.location.href=mailto;
+  });
+})();
+</script>
+</body></html>
