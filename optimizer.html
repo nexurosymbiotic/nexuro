@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEXURO PUM OPTIMIZER 2030</title>
+<style>
+body{font-family:Arial;margin:24px;color:#172536}
+h1{color:#174c70}
+input,button{padding:9px;margin:6px}
+button{cursor:pointer}
+.tablebox{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;font-size:13px;white-space:nowrap}
+th,td{border:1px solid #ccd5dd;padding:8px;text-align:right}
+th{background:#174c70;color:white}
+td:first-child,td:nth-child(3){text-align:left}
+#status{margin-top:15px;font-weight:bold}
+</style>
+</head>
+<body>
+<h1>NEXURO PUM OPTIMIZER 2030</h1>
+<p>Wybierz profil obliczeniowy:</p>
+<select id="profile" onchange="profileChanged()">
+<option value="nordic">NORDIC  RC4</option>
+<option value="tropic">TROPIC  Dubaj</option>
+<option value="abcd">A/B/C/D  Porównanie NORDIC</option>
+</select>
+<p id="profileInfo">Obliczenie wariantów silnika RC4</p>
+<label>Powierzchnia m <input id="area" type="number" min="2000" max="10000" value="3600"></label>
+<label>Kondygnacje <input id="floors" type="number" min="1" value="6"></label>
+<button onclick="run()">Oblicz 36 wariantów</button>
+<button id="csvButton" onclick="csv()">Eksport CSV</button>
+<button id="pdfButton" onclick="pdf()">Eksport PDF</button>
+<div id="status">Oczekiwanie na obliczenia</div>
+<div id="summary"></div>
+<div id="abcdScreen" style="display:none">
+<h2>Porównanie wariantów A / B / C / D</h2>
+<p>A: PV bez pomp ciepła i magazynów. B: PV, pompy i magazyny ze sterowaniem konwencjonalnym.
+C: ten sam zestaw urządzeń ze sterowaniem NEXURO. D: NEXURO i optymalizacja izolacji EPS.</p>
+<div class="tablebox"><table>
+<thead><tr>
+<th>Wariant</th><th>EPS cm</th><th>EP</th><th>PV dostępne kWh</th>
+<th>Straty PV kWh</th><th>Użycie PV %</th><th>Prąd z sieci kWh</th>
+<th>Ciepło z sieci kWh</th><th>Koszt roczny</th>
+<th>Abonament</th><th>Razem</th><th>Przyrost PUM m</th><th>Kwalifikacja</th>
+</tr></thead><tbody id="abcdRows"></tbody></table></div>
+<p id="abcdNote">Wyniki modelowe. UNKNOWN oznacza brak potwierdzonej kwalifikacji.</p>
+</div>
+<div class="tablebox">
+<table id="results">
+<thead><tr>
+<th>Materiał</th><th>EPS cm</th><th>Model</th><th>U</th>
+<th>Przyrost m</th><th>Ciepło kWh</th><th>Pompa kWh</th>
+<th>Sieć ciepł. kWh</th><th>Prąd kWh</th><th>PV kWh</th>
+<th>Pobór z sieci kWh</th><th>Eksport kWh</th>
+<th>EP screening</th><th>Autokonsumpcja</th><th>Kwalifikacja</th>
+</tr></thead><tbody></tbody>
+</table>
+</div>
+<script>
+let lastRows=[];
+async function run(){
+ const status=document.getElementById("status");
+ const profile=document.getElementById("profile").value;
+ document.getElementById("abcdScreen").style.display="none";
+ document.getElementById("results").style.display="table";
+ if(profile==="abcd"){
+  document.getElementById("csvButton").disabled=true;
+  document.getElementById("pdfButton").disabled=true;
+  document.getElementById("results").style.display="none";
+  document.getElementById("abcdScreen").style.display="block";
+  status.textContent="Obliczanie porównania A/B/C/D...";
+  try{
+   const r=await fetch("https://api.nexuro.com.pl/compare-abcd",{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({area:Number(document.getElementById("area").value),floors:Number(document.getElementById("floors").value)})});
+   const d=await r.json();
+   if(!r.ok) throw new Error(d.detail||"Błąd API");
+   const fields=["mode","eps","ep","pv_available","pv_lost","pv_use_pct","grid","district","cost","subscription","total","pum","approval"];
+   document.getElementById("abcdRows").innerHTML=d.variants.map(v=>"<tr>"+fields.map(k=>"<td>"+(typeof v[k]==="number"?fmt(v[k]):(v[k]??"-"))+"</td>").join("")+"</tr>").join("");
+   document.getElementById("summary").textContent="Powierzchnia: "+document.getElementById("area").value+" m | Kondygnacje: "+document.getElementById("floors").value+" | Warianty: "+d.variants_count;
+   status.textContent="Porównanie A/B/C/D zakończone.";
+  }catch(e){status.textContent="Błąd A/B/C/D: "+e.message;}
+  return;
+ }
+ if(profile==="tropic"){
+  document.getElementById("csvButton").disabled=true;
+  document.getElementById("pdfButton").disabled=true;
+  status.textContent="Obliczanie profilu TROPIC...";
+  try{
+   const r=await fetch("https://api.nexuro.com.pl/tropic/calculate");
+   const d=await r.json();
+   if(!r.ok) throw new Error(d.detail||"Błąd API");
+   lastRows=[];
+   document.querySelector("#results tbody").innerHTML="";
+   document.getElementById("summary").textContent=
+    "Dubaj  budynek referencyjny | 3600 m | 6 kondygnacji | Godziny: "+d.hours+
+    " | Chłód modelowy: "+fmt(d.annual_total_kwh)+" kWh/rok | Szczyt: "+fmt(d.peak_total_kw)+" kW";
+   status.textContent=d.status;
+  }catch(e){status.textContent="Błąd TROPIC: "+e.message;}
+  return;
+ }
+ document.getElementById("csvButton").disabled=false;
+ document.getElementById("pdfButton").disabled=false;
+ status.textContent="Obliczanie...";
+ try{
+  const r=await fetch("https://api.nexuro.com.pl/calculate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({area:Number(document.getElementById("area").value),floors:Number(document.getElementById("floors").value)})});
+  const d=await r.json();
+  if(!r.ok) throw new Error(d.detail||"Błąd API");
+  lastRows=d.variants||[];
+  document.querySelector("#results tbody").innerHTML=lastRows.map(v=>`<tr>
+  <td>${v.material}</td><td>${v.eps}</td><td>${v.mode}</td>
+  <td>${fmt(v.u)}</td><td>${fmt(v.geometry_gain_m2)}</td>
+  <td>${fmt(v.heat)}</td><td>${fmt(v.hp)}</td><td>${fmt(v.district)}</td>
+  <td>${fmt(v.el)}</td><td>${fmt(v.pv)}</td><td>${fmt(v.grid)}</td>
+  <td>${fmt(v.export)}</td><td>${fmt(v.ep_screen)}</td>
+  <td>${fmt(v.self_consumption*100)}%</td><td>${v.qualification}</td>
+  </tr>`).join("");
+  document.getElementById("summary").textContent="Powierzchnia: "+d.summary.area+" m | Kondygnacje: "+d.summary.floors+" | Warianty: "+d.variants_count+" | Status: "+d.summary.status;
+  status.textContent="Obliczenia zakończone.";
+ }catch(e){status.textContent="Błąd: "+e.message;}
+}
+function profileChanged(){
+ const tropic=document.getElementById("profile").value==="tropic";
+ const abcd=document.getElementById("profile").value==="abcd";
+ document.getElementById("abcdScreen").style.display="none";
+ document.getElementById("results").style.display="table";
+ document.getElementById("profileInfo").textContent=tropic?
+  "TROPIC  wstępny model referencyjny Dubaju; parametry budynku są obecnie stałe.":
+  "Obliczenie wariantów silnika RC4";
+ document.getElementById("csvButton").disabled=tropic||abcd;
+ document.getElementById("pdfButton").disabled=tropic||abcd;
+ document.getElementById("summary").textContent="";
+ document.getElementById("results").querySelector("tbody").innerHTML="";
+ document.getElementById("status").textContent="Oczekiwanie na obliczenia";
+ lastRows=[];
+}
+function fmt(x){return typeof x==="number"?x.toFixed(2):x??"-";}
+function csv(){
+ if(!lastRows.length){alert("Najpierw wykonaj obliczenie.");return;}
+ const keys=Object.keys(lastRows[0]);
+ const lines=[keys.join(";"),...lastRows.map(r=>keys.map(k=>String(r[k]??"").replaceAll("; ",",")).join(";"))];
+ const blob=new Blob(["\uFEFF"+lines.join("\n")],{type:"text/csv;charset=utf-8"});
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="NEXURO_36_wariantow.csv";a.click();URL.revokeObjectURL(a.href);
+}
+
+async function pdf(){
+ const area=Number(document.getElementById("area").value);
+ const floors=Number(document.getElementById("floors").value);
+ const r=await fetch("https://api.nexuro.com.pl/report.pdf",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({area,floors})});
+ if(!r.ok){alert("Nie udało się wygenerować PDF.");return;}
+ const blob=await r.blob(); const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="NEXURO_raport.pdf"; a.click(); URL.revokeObjectURL(a.href);
+}
+</script>
+</body>
+</html>
